@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent Playground: Try Live AI Agent Demos · Jaed Delosa</title>
+<meta name="description" content="Try AI agents for a dental clinic, law firm, home services, online store, real estate, restaurant and your own team. Watch each one run the real workflow behind the chat, and approve the important steps yourself.">
+<link rel="canonical" href="https://workwithme.jaeddelosa.com/ai-agent-demos">
+<meta property="og:type" content="website"><meta property="og:title" content="AI Agent Playground: try 7 AI agents live">
+<meta property="og:description" content="Chat with AI agents for different businesses and watch the workflow behind each answer.">
+<meta property="og:url" content="https://workwithme.jaeddelosa.com/ai-agent-demos">
+<meta name="theme-color" content="#121417">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q0RHVY5TH4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-Q0RHVY5TH4');</script>
+<style>
+:root{--bg:#121417;--p1:#17191D;--p2:#1C1F24;--rule:#2B3037;--rule2:#3A3F46;--t:#ECEAE6;--t2:#C9C6C0;--t3:#8E8B85;--pri:#3F6FB5;--acc:#9FBDE6;--ok:#A9C9A4;--warn:#E6C27A;--bad:#E89AA6}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--t2);font:400 15px/1.5 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+#net{position:fixed;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.glow{position:fixed;left:50%;top:-260px;width:1200px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(63,111,181,.28),transparent);pointer-events:none}
+.app{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh}
+header{display:flex;align-items:center;gap:18px;padding:12px 22px;border-bottom:1px solid var(--rule);background:rgba(18,20,23,.8);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t);text-decoration:none;font-weight:700}
+.brand img{width:32px;height:32px;border-radius:4px;object-fit:cover;background:var(--p2)}
+.ttl{display:flex;align-items:center;gap:10px;color:var(--t);font-weight:700;font-size:1.02rem}
+.ttl i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:ring 2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(159,189,230,.6)}70%{box-shadow:0 0 0 9px rgba(159,189,230,0)}100%{box-shadow:none}}
+header nav{margin-left:auto;display:flex;align-items:center;gap:14px}
+header nav a{color:var(--t2);text-decoration:none;font-size:.92rem}header nav a:hover{color:var(--t)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:6px;font:600 .9rem inherit;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-p{background:linear-gradient(135deg,#3F6FB5,#335D9C);color:#fff!important}.btn-p:hover{background:#4C7DC4}
+main{display:grid;grid-template-columns:270px minmax(0,1fr) minmax(0,1.05fr);min-height:0}
+aside{border-right:1px solid var(--rule);background:rgba(23,25,29,.75);display:flex;flex-direction:column;min-height:0}
+.as-h{padding:18px 18px 10px}.as-h b{display:block;color:var(--t);font-size:.95rem}.as-h small{color:var(--t3)}
+#pg-list{flex:1;overflow-y:auto;padding:4px 10px 10px;display:flex;flex-direction:column;gap:4px}
+.ag{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.ag:hover{background:var(--p2)}.ag.on{background:rgba(63,111,181,.16);border-color:rgba(159,189,230,.35)}
+.ag-i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--p2);font-size:1.15rem;border:1px solid var(--rule)}
+.ag.on .ag-i{background:rgba(63,111,181,.3);border-color:rgba(159,189,230,.4)}
+.ag-t b{display:block;color:var(--t);font-size:.9rem;font-weight:600}.ag-t small{color:var(--t3);font-size:.78rem}
+.opt{padding:14px 18px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.84rem}
+.opt label{display:flex;flex-direction:column}.opt b{color:var(--t);font-weight:600}.opt small{color:var(--t3);font-size:.76rem}
+.sw2{position:relative;width:42px;height:24px;flex:none}.sw2 input{opacity:0;width:0;height:0}.sw2 span{position:absolute;inset:0;border-radius:999px;background:#3A3F46;transition:.2s;cursor:pointer}.sw2 span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw2 input:checked+span{background:var(--pri)}.sw2 input:checked+span::after{transform:translateX(18px)}
+#pg-chat{display:flex;flex-direction:column;min-height:0;background:#F4F2EE;color:#22252A}
+.ch{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#FBFAF8;border-bottom:1px solid #E2DED6}
+#pg-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3F6FB5,#9FBDE6);font-size:1.15rem}
+.ch b{display:block;color:#1B1D20}.ch small{color:#6A6F76;font-size:.8rem}.ch small em{font-style:normal;color:#2E6B3A;font-weight:600}
+#pg-reset{margin-left:auto;font:600 .8rem inherit;font-family:inherit;background:#fff;border:1px solid #D9D4CA;color:#4A4E55;border-radius:8px;padding:6px 12px;cursor:pointer}
+#pg-desc{padding:8px 18px;font-size:.8rem;color:#6A6F76;border-bottom:1px solid #E9E5DE;background:#F8F6F2}
+#pg-log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.m{max-width:82%;padding:11px 14px;border-radius:16px;font-size:.94rem;line-height:1.45;animation:in .3s ease both}
+.m.me{align-self:flex-end;background:#3F6FB5;color:#fff;border-bottom-right-radius:5px}
+.m.bot{align-self:flex-start;background:#fff;border:1px solid #E2DED6;border-bottom-left-radius:5px}
+.ty{display:flex;gap:4px;padding:14px}.ty i{width:7px;height:7px;border-radius:50%;background:#9AA0A8;animation:dt 1s infinite}.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}
+.sw{margin-left:4px;font:600 .85rem inherit;font-family:inherit;border:0;background:#EEF2F8;color:#2F5FA8;border-radius:8px;padding:5px 10px;cursor:pointer}
+.ap{align-self:stretch;display:grid;gap:6px;padding:12px 14px;border-radius:12px;background:#FFF7E6;border:1px solid #EBCB85;color:#5A4513;font-weight:600;font-size:.9rem;animation:in .3s ease both}
+.ap small{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#9A7420}
+.ap button{font:600 .84rem inherit;font-family:inherit;padding:7px 16px;border-radius:8px;border:1px solid #D9C08A;background:#fff;color:#5A4513;cursor:pointer;margin-right:6px}.ap button.ok{background:#2E6B3A;border-color:#2E6B3A;color:#fff}
+.ap.done{background:#EEF6EC;border-color:#A9C9A4;color:#2E6B3A}.ap.done small{color:#2E6B3A}.ap.dec{background:#FCEFF1;border-color:#E89AA6;color:#8A2E3B}
+#pg-sug{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px 0;transition:opacity .2s}#pg-sug.dim{opacity:.45}
+#pg-sug button{font:600 .8rem inherit;font-family:inherit;padding:7px 12px;border-radius:999px;border:1px solid #D7E0EE;background:#fff;color:#2F5FA8;cursor:pointer;text-align:left}#pg-sug button:hover{background:#EEF2F8}
+#pg-form{display:flex;gap:8px;padding:10px 16px 16px}
+#pg-in{flex:1;min-width:0;padding:12px 16px;border-radius:999px;border:1px solid #D9D4CA;background:#fff;font:500 .95rem inherit;font-family:inherit;color:#1B1D20;outline:0}#pg-in:focus{border-color:#3F6FB5;box-shadow:0 0 0 3px rgba(63,111,181,.18)}
+#pg-form button{width:46px;height:46px;border-radius:50%;border:0;background:#3F6FB5;color:#fff;font-size:1.15rem;font-weight:700;cursor:pointer}
+.side{position:relative;display:flex;flex-direction:column;min-height:0;padding:18px 22px;background:radial-gradient(circle at 50% 30%,rgba(63,111,181,.12),transparent 60%),rgba(18,20,23,.85);border-left:1px solid var(--rule)}
+.side::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(159,189,230,.08) 1px,transparent 1px);background-size:18px 18px;pointer-events:none}
+.side>*{position:relative}
+.sh{display:flex;justify-content:space-between;align-items:center}.sh b{color:var(--t)}#pg-count{font-size:.8rem;color:var(--t3)}
+.st{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:12px 0 6px;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--t3);border:1px solid var(--rule)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t3)}
+.st.run{color:var(--acc);border-color:rgba(159,189,230,.4)}.st.run::before{background:var(--acc);animation:pl 1s infinite}
+.st.wait{color:var(--warn);border-color:rgba(230,194,122,.45)}.st.wait::before{background:var(--warn);animation:pl 1s infinite}
+.st.ok{color:var(--ok);border-color:rgba(169,201,164,.45)}.st.ok::before{background:var(--ok)}
+#pg-graph{width:100%;height:auto;flex:none;margin:6px 0 4px}
+.ed{fill:none;stroke:#2B3037;stroke-width:2}.ed-on{fill:none;stroke:#9FBDE6;stroke-width:2.5;filter:drop-shadow(0 0 4px rgba(159,189,230,.6))}
+.nr{fill:#1C1F24;stroke:#30353C;stroke-width:1.2;transition:all .3s}.nc{fill:#121417;stroke:#4A5059;stroke-width:2}
+.nt{fill:#C9C6C0;font:600 12.5px "Hanken Grotesk",system-ui}.ns{fill:#7E7B76;font:500 10.5px "Hanken Grotesk",system-ui}
+.nd.run .nr{stroke:#9FBDE6;fill:#1D2735;filter:drop-shadow(0 0 10px rgba(159,189,230,.45))}.nd.run .nc{fill:#9FBDE6;stroke:#9FBDE6;animation:pl 1s infinite}
+.nd.ok .nr{stroke:rgba(169,201,164,.6)}.nd.ok .nc{fill:#A9C9A4;stroke:#A9C9A4}.nd.ok .nt{fill:#ECEAE6}
+.nd.wait .nr{stroke:#E6C27A;fill:#2A2517;filter:drop-shadow(0 0 10px rgba(230,194,122,.4))}.nd.wait .nc{fill:#E6C27A;stroke:#E6C27A;animation:pl 1s infinite}
+.nd.no .nr{stroke:#E89AA6;fill:#2A1C1F}.nd.no .nc{fill:#E89AA6;stroke:#E89AA6}
+.pk{fill:#C9DBF3;filter:drop-shadow(0 0 6px #9FBDE6)}
+.lab{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin:14px 0 8px}
+#pg-tools{display:flex;flex-wrap:wrap;gap:6px}#pg-tools span{padding:5px 10px;border-radius:8px;border:1px solid var(--rule2);background:var(--p2);color:var(--t2);font-size:.8rem;font-weight:600}
+#pg-tick{flex:1;min-height:90px;overflow-y:auto;font:500 .76rem ui-monospace,SFMono-Regular,Menlo,monospace;color:#8A8F96;border-top:1px dashed #2B3037;padding-top:10px}
+.tk{padding:2px 0;animation:in .3s ease both}.tk span{color:#5A5F66}.tk.ok{color:var(--ok)}.tk.wait{color:var(--warn)}.tk.no{color:var(--bad)}
+footer{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--rule);background:rgba(18,20,23,.9);font-size:.92rem;color:var(--t2)}footer b{color:var(--t)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes dt{0%,80%,100%{opacity:.3}40%{opacity:1}}@keyframes pl{50%{opacity:.45}}
+@media(max-width:1180px){main{grid-template-columns:240px minmax(0,1fr) minmax(0,.95fr)}}
+@media(max-width:900px){body{overflow:auto}.app{height:auto;min-height:100vh}main{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--rule)}#pg-list{flex-direction:row;overflow-x:auto;padding:6px 12px 12px}.ag{flex:none;width:auto}.ag-t small{display:none}#pg-chat{min-height:78vh}.side{border-left:0}#pg-tick{max-height:160px}header nav a:not(.btn){display:none}.ttl span{display:none}}
+main>*{min-width:0}.glow{width:min(1200px,100vw)}@media(max-width:900px){body{overflow-x:hidden}.app{max-width:100vw}header{gap:10px;padding:10px 14px}}@media(prefers-reduced-motion:reduce){.m,.ap,.tk{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div>
+<div class="app">
+<header><a class="brand" href="/"><img src="jed.jpeg" alt="" width="32" height="32">Jaed Delosa</a><span class="ttl"><i></i><span>AI agent playground</span></span>
+<nav><a href="/ai-agents">How the agents work</a><a class="btn btn-p" href="https://jaeddelosa.com/book-a-discovery-call" target="_blank" rel="noopener" data-ev="book_header">Book a call</a></nav></header>
+<main>
+<aside><div class="as-h"><b>Pick an agent</b><small>Each one runs a real workflow behind the chat.</small></div><div id="pg-list" role="list"></div>
+<div class="opt"><label for="pg-ask"><b>Ask me before important steps</b><small>Turn off to let the agent run on its own</small></label><label class="sw2"><input type="checkbox" id="pg-ask" checked><span></span></label></div></aside>
+<section id="pg-chat" aria-label="Chat with the agent"><div class="ch"><span id="pg-av" aria-hidden="true"></span><div><b id="pg-biz"></b><small><span id="pg-chan"></span> · <em>online</em></small></div><button type="button" id="pg-reset">Start over ↺</button></div>
+<div id="pg-desc"></div>
+<div id="pg-log" aria-live="polite"></div>
+<div id="pg-sug" aria-label="Suggested messages"></div>
+<form id="pg-form" autocomplete="off"><input id="pg-in" type="text" maxlength="240" placeholder="Type your own message…" aria-label="Message the agent"><button type="submit" aria-label="Send">↑</button></form></section>
+<section class="side" aria-label="What the agent is doing"><div class="sh"><b>Behind the chat</b><span id="pg-count"></span></div><span id="pg-stat" class="st">Ready</span>
+<svg id="pg-graph" role="img" aria-label="Workflow steps"></svg>
+<div class="lab">Tools in this workflow</div><div id="pg-tools"></div>
+<div class="lab">Activity log</div><div id="pg-tick" aria-live="off"></div></section>
+</main>
+<footer><span><b>Want one of these for your business?</b> I’ll build it around your tools and your rules.</span><a class="btn btn-p" href="https://jaeddelosa.com/book-a-discovery-call" target="_blank" rel="noopener" data-ev="book_footer">Book a free 30-minute call</a></footer>
+</div>
+<script>(function(){
+var A=[
+{id:"dental",name:"Dental reception",biz:"Maple Street Dental",chan:"Website chat",ic:"🦷",desc:"Books new patients, handles emergencies and answers price questions.",
+flows:[
+{kw:/book|appoint|new patient|cleaning|check.?up|schedule/i,nodes:[["Message in","Website chat"],["Understand","AI model"],["Insurance & prices","Knowledge base"],["Open slots","Google Calendar"],["Book visit","Dentrix"],["Confirm","SMS"]],
+ev:[["u","Hi, I'd like to book a cleaning. I'm a new patient."],["n",0],["n",1],["a","Welcome! Do you have dental insurance, or will you be paying yourself?"],["u","No insurance."],["n",2],["a","No problem. A new-patient cleaning and exam is $99 without insurance."],["n",3],["a","Dr. Kim has Tuesday at 9:00 AM or Thursday at 3:30 PM. Which works better?"],["u","Thursday 3:30."],["n",4],["n",5],["a","You're booked for Thursday at 3:30 PM with Dr. Kim. A confirmation text with the address and parking tips is on its way."]]},
+{kw:/pain|emergency|broke|toothache|swollen|hurt|chipped/i,nodes:[["Message in","Website chat"],["Triage","AI model"],["Urgent slots today","Google Calendar"],["Hold the slot","Dentrix"],["Alert the front desk","Slack"]],
+ev:[["u","My tooth cracked and it really hurts. Can anyone see me today?"],["n",0],["n",1],["a","I'm sorry, that sounds painful. Is there any swelling in your face, or a fever?"],["u","A little swelling, no fever."],["n",2],["a","We keep emergency slots for this. Dr. Kim can see you today at 1:15 PM."],["n",3],["n",4],["a","I've held 1:15 PM for you and let the front desk know you're coming in with a cracked tooth. If the swelling spreads quickly or you get a fever, please go to urgent care right away."]]},
+{kw:/price|cost|how much|insurance|whitening|implant/i,nodes:[["Message in","Website chat"],["Look up prices","Knowledge base"]],
+ev:[["u","How much is teeth whitening?"],["n",0],["n",1],["a","In-office whitening is $350 and takes about 90 minutes. Take-home trays are $199. Want me to find you a time for a free consult first?"]]}]},
+{id:"law",name:"Law firm intake",biz:"Ramos Whitfield LLP",chan:"Website chat",ic:"⚖️",desc:"Screens new cases, checks deadlines and books free consultations.",
+flows:[
+{kw:/fired|terminat|let go|overtime|wage|harass|discriminat|case|lawyer/i,nodes:[["Message in","Website chat"],["Intake questions","AI model"],["Conflict check","Clio"],["Filing deadline","Knowledge base"],["Book consultation","Calendly"],["Attorney review","Lawyer approves"]],
+ev:[["u","I was fired two weeks after I reported my manager to HR. Do I have a case?"],["n",0],["n",1],["a","I'm sorry that happened. I can't give legal advice, but I can get a lawyer to look at it. What's the name of the company?"],["u","Brightline Logistics."],["n",2],["a","Thank you. We have no conflict with Brightline Logistics, so we can review your situation."],["n",3],["a","Retaliation claims have deadlines, so it's good you reached out now. A lawyer can call you for a free consultation tomorrow at 10:00 AM or 4:30 PM."],["u","4:30 works."],["n",4],["p",5,"New retaliation case: Brightline Logistics. Confirm the 4:30 PM consult?"],["a","Confirmed. Lucia Ramos will call you tomorrow at 4:30 PM. Please don't send confidential documents here. She'll explain how to share them safely."]]},
+{kw:/cost|fee|pay|charge|afford|free/i,nodes:[["Message in","Website chat"],["Fee policy","Knowledge base"]],
+ev:[["u","How much does it cost to hire you?"],["n",0],["n",1],["a","Your first consultation is free. For most employee cases we work on contingency, so you pay nothing unless we recover money for you. Want me to book a free consultation?"]]}]},
+{id:"hvac",name:"Home services dispatch",biz:"CoolAir Heating & Cooling",chan:"Text message",ic:"🛠️",desc:"Qualifies repair requests, finds a technician and books the visit.",
+flows:[
+{kw:/ac|air|heat|broke|repair|not working|leak|furnace|today|tonight/i,nodes:[["Message in","SMS"],["Qualify","AI model"],["Service area","Zip lookup"],["Technician","ServiceTitan"],["Create job","HubSpot"],["After-hours fee","Owner approves"]],
+ev:[["u","My AC stopped working and it's 34° in here. Can someone come today? I'm in 92109."],["n",0],["n",1],["n",2],["a","Sorry, that sounds miserable. 92109 is in our service area."],["n",3],["a","Marco can be there between 6 and 8 PM today. Evening visits have a $95 after-hours fee. Want me to book it?"],["u","Yes please."],["n",4],["p",5,"Approve the $95 after-hours visit for 92109?"],["a","Booked. Marco will text when he's on the way. Anything I should tell him about the unit?"]]},
+{kw:/maintenance|plan|tune|service plan|yearly|annual/i,nodes:[["Message in","SMS"],["Plans and prices","Knowledge base"],["Create lead","HubSpot"]],
+ev:[["u","Do you have a yearly maintenance plan?"],["n",0],["n",1],["a","Yes. The Comfort Plan is $179 a year: two tune-ups, priority booking and 15% off repairs."],["n",2],["a","I've noted your interest. Want me to book your first tune-up now?"]]}]},
+{id:"store",name:"Online store support",biz:"Linen & Loom",chan:"Instagram DM",ic:"🛍️",desc:"Tracks orders, handles exchanges and knows when to ask the team.",
+flows:[
+{kw:/order|deliver|ship|exchange|size|return|parcel|package|arrive/i,nodes:[["Message in","Instagram DM"],["Find order","Shopify"],["Track parcel","Carrier API"],["Check stock","Inventory"],["Waive shipping","Team approves"],["Send label","Gmail"]],
+ev:[["u","Hi! Order #4821 hasn't arrived and I need to swap the dress for a size M."],["n",0],["n",1],["n",2],["a","Found it. Your parcel is out for delivery today and should arrive by 7 PM."],["n",3],["a","Size M is in stock. I can set up the exchange so it ships as soon as the return is scanned."],["u","Perfect. Can the return be free?"],["p",4,"Waive the $6 return shipping for order #4821?"],["n",5],["a","Done. Return shipping is on us. Your prepaid label is in your inbox, and the size M is reserved for you."]]},
+{kw:/discount|coupon|code|cheaper|sale|% off|percent/i,nodes:[["Message in","Instagram DM"],["Discount rules","Knowledge base"],["Hand off","Team inbox"]],
+ev:[["u","Can you give me 50% off if I buy two?"],["n",0],["n",1],["a","I can't offer 50% off, but orders over $120 get free shipping, and newsletter subscribers get 10% off their first order."],["u","Can a person check if there's anything else?"],["n",2],["a","Of course. I've passed your message to the team with your cart details. Someone will reply here within a few hours."]]}]},
+{id:"realty",name:"Real estate leads",biz:"Harbor & Pine Realty",chan:"Website chat",ic:"🏡",desc:"Answers sellers, estimates home value and books the agent.",
+flows:[
+{kw:/worth|value|sell|estimate|price my|listing/i,nodes:[["Message in","Website chat"],["Understand","AI model"],["Recent sales nearby","MLS data"],["Create lead","Follow Up Boss"],["Book agent call","Google Calendar"]],
+ev:[["u","What could my 3-bedroom on Alder St sell for?"],["n",0],["n",1],["n",2],["a","Similar 3-bedroom homes near Alder St sold for $598K to $626K in the last six months, usually within three weeks."],["a","For a closer number, Dana, who sells most of the homes on your street, can do a free walkthrough. Would you like a call?"],["u","Yes, this week if possible."],["n",3],["n",4],["a","Done. Dana will call you Thursday at 11:00 AM. I've sent her the details so you won't have to repeat yourself."]]},
+{kw:/buy|looking for|open house|tour|viewing|showing/i,nodes:[["Message in","Website chat"],["Match listings","MLS data"],["Book a showing","Google Calendar"]],
+ev:[["u","Are there any 2-bedroom condos under $500K near downtown?"],["n",0],["n",1],["a","There are 4 right now. The closest is a 2-bed on 5th Ave at $485K, with parking and a gym. Want to see it?"],["u","Yes, Saturday morning?"],["n",2],["a","You're booked for Saturday at 10:30 AM. Dana will meet you in the lobby."]]}]},
+{id:"resto",name:"Restaurant reservations",biz:"Saffron Table",chan:"WhatsApp",ic:"🍽️",desc:"Takes bookings, notes allergies and flags big parties for the manager.",
+flows:[
+{kw:/table|reserv|book|tonight|saturday|friday|party|people|dinner/i,nodes:[["Message in","WhatsApp"],["Understand","AI model"],["Check tables","OpenTable"],["Note allergies","Guest profile"],["Party of 8+","Manager approves"],["Confirm","WhatsApp"]],
+ev:[["u","Table for 8 this Saturday at 7pm? One of us has a nut allergy."],["n",0],["n",1],["n",2],["a","We have a table for 8 on Saturday at 7:00 PM by the window."],["n",3],["a","I've noted the nut allergy, and the kitchen will see it on your booking."],["p",4,"Party of 8, Saturday 7:00 PM, nut allergy. Approve the large-party booking?"],["n",5],["a","You're confirmed for 8 on Saturday at 7:00 PM. We'll send a reminder Saturday morning. See you then!"]]},
+{kw:/menu|vegan|vegetarian|gluten|halal|kids|hours|open/i,nodes:[["Message in","WhatsApp"],["Menu and hours","Knowledge base"]],
+ev:[["u","Do you have vegan options?"],["n",0],["n",1],["a","Yes. About a third of the menu is vegan, including the chickpea curry and the roasted cauliflower. Just tell your server and they'll point them out."]]}]},
+{id:"ops",name:"Team assistant",biz:"Your team, in Slack",chan:"Slack",ic:"💼",desc:"Pulls reports, drafts follow-ups and chases invoices, with your OK.",
+flows:[
+{kw:/lead|summar|report|follow|week|sales|pipeline/i,nodes:[["Request","Slack"],["Plan","AI model"],["This week's leads","HubSpot"],["Quote requests","Gmail"],["Send 6 follow-ups","You approve"],["Post summary","Slack"]],
+ev:[["u","Summarize this week's leads and follow up with anyone who asked for a quote."],["n",0],["n",1],["n",2],["n",3],["a","23 new leads this week: 9 from Google, 8 from referrals, 6 from ads. 6 asked for a quote and haven't heard back."],["a","I've drafted a personal follow-up for each of the 6, based on what they asked."],["p",4,"Send 6 follow-up emails from your Gmail?"],["n",5],["a","Sent. I've posted the summary in #sales and will flag anyone who replies."]]},
+{kw:/invoice|overdue|unpaid|payment|bill|quickbooks|xero/i,nodes:[["Request","Slack"],["Overdue invoices","QuickBooks"],["Draft reminders","AI model"],["Send 4 reminders","You approve"],["Log it","Google Sheets"]],
+ev:[["u","Chase anyone with an invoice more than 30 days overdue."],["n",0],["n",1],["a","4 invoices are over 30 days overdue, $8,420 in total. The oldest is 52 days."],["n",2],["a","I've drafted a polite reminder for each, with the invoice attached and a payment link."],["p",3,"Send 4 payment reminders?"],["n",4],["a","Sent, and logged in your collections sheet. I'll remind you in 7 days if any are still unpaid."]]}]}
+];
+var $=function(s){return document.querySelector(s)};
+var list=$("#pg-list"),log=$("#pg-log"),svg=$("#pg-graph"),stat=$("#pg-stat"),cnt=$("#pg-count"),tick=$("#pg-tick"),sug=$("#pg-sug"),form=$("#pg-form"),inp=$("#pg-in"),ask=$("#pg-ask"),tools=$("#pg-tools");
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,NS="http://www.w3.org/2000/svg";
+var cur=0,run=0,timers=[],rows=[],paths=[],busy=false;
+function T(f,ms){timers.push(setTimeout(f,reduce?Math.min(ms,80):ms))}
+function clear(){timers.forEach(clearTimeout);timers=[]}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function sv(t,a){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);return n}
+function scroll(){log.scrollTop=log.scrollHeight}
+function bubble(w,t){var b=el("div","m "+(w==="u"?"me":"bot"));b.textContent=t;log.appendChild(b);scroll()}
+function typing(){var t=el("div","m bot ty");t.innerHTML="<i></i><i></i><i></i>";log.appendChild(t);scroll();return t}
+function tk(t,c){var d=el("div","tk "+(c||""));var n=new Date();var s=el("span",null,("0"+n.getHours()).slice(-2)+":"+("0"+n.getMinutes()).slice(-2)+":"+("0"+n.getSeconds()).slice(-2));d.appendChild(s);d.appendChild(document.createTextNode(" "+t));tick.appendChild(d);while(tick.children.length>6)tick.removeChild(tick.firstChild);tick.scrollTop=tick.scrollHeight}
+function setStat(t,c){stat.textContent=t;stat.className="st "+(c||"")}
+A.forEach(function(a,i){var b=el("button","ag");b.type="button";b.innerHTML='<span class="ag-i"></span><span class="ag-t"><b></b><small></small></span>';b.querySelector(".ag-i").textContent=a.ic;b.querySelector("b").textContent=a.name;b.querySelector("small").textContent=a.biz;b.addEventListener("click",function(){pick(i)});list.appendChild(b)});
+function draw(nodes){svg.innerHTML="";rows=[];paths=[];var n=nodes.length,cols=n<=3?n:3,W=540,rowsN=Math.ceil(n/cols),H=rowsN*128+16;svg.setAttribute("viewBox","0 0 "+W+" "+H);
+var pos=[],gap=W/cols;for(var i=0;i<n;i++){var r=Math.floor(i/cols),c=i%cols;if(r%2)c=cols-1-c;pos.push([gap*c+gap/2,72+r*128])}
+for(i=1;i<n;i++){var a=pos[i-1],b=pos[i],d;if(a[1]===b[1]){var s=b[0]>a[0]?1:-1;d="M"+(a[0]+76*s)+" "+a[1]+" L"+(b[0]-76*s)+" "+b[1]}else{d="M"+a[0]+" "+(a[1]+28)+" C"+a[0]+" "+(a[1]+74)+" "+b[0]+" "+(b[1]-74)+" "+b[0]+" "+(b[1]-28)}
+svg.appendChild(sv("path",{d:d,"class":"ed"}));var fg=sv("path",{d:d,"class":"ed-on"});svg.appendChild(fg);var L=fg.getTotalLength();fg.style.strokeDasharray=L;fg.style.strokeDashoffset=L;paths.push({fg:fg,L:L})}
+pos.forEach(function(p,i){var g=sv("g",{"class":"nd",transform:"translate("+(p[0]-76)+","+(p[1]-28)+")"});g.appendChild(sv("rect",{width:152,height:56,rx:12,"class":"nr"}));g.appendChild(sv("circle",{cx:18,cy:28,r:6,"class":"nc"}));var t=sv("text",{x:32,y:24,"class":"nt"});t.textContent=nodes[i][0];g.appendChild(t);var u=sv("text",{x:32,y:41,"class":"ns"});u.textContent=nodes[i][1];g.appendChild(u);svg.appendChild(g);rows.push(g)});
+tools.innerHTML="";var seen={};nodes.forEach(function(x){if(seen[x[1]])return;seen[x[1]]=1;tools.appendChild(el("span",null,x[1]))})}
+function packet(i){var p=paths[i-1];if(!p)return;var dot=sv("circle",{r:5,"class":"pk"});svg.appendChild(dot);var st=null,dur=reduce?1:600;function f(ts){if(!st)st=ts;var k=Math.min(1,(ts-st)/dur);var pt=p.fg.getPointAtLength(p.L*k);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);p.fg.style.strokeDashoffset=p.L*(1-k);if(k<1)requestAnimationFrame(f);else dot.remove()}requestAnimationFrame(f)}
+function nd(i,c){rows[i]&&rows[i].setAttribute("class","nd "+c)}
+function pick(i,silent){clear();run++;busy=false;cur=i;var a=A[i];
+[].forEach.call(list.children,function(b,j){b.classList.toggle("on",j===i)});
+$("#pg-biz").textContent=a.biz;$("#pg-chan").textContent=a.chan;$("#pg-av").textContent=a.ic;$("#pg-desc").textContent=a.desc;
+log.innerHTML="";tick.innerHTML="";setStat("Ready");draw(a.flows[0].nodes);cnt.textContent="0 / "+a.flows[0].nodes.length;
+var hi=el("div","m bot","Hi! I'm the "+a.biz+" assistant. "+a.desc.replace(/\.$/,"")+". Try one of the messages below, or type your own.");log.appendChild(hi);
+sug.innerHTML="";a.flows.forEach(function(f){var b=el("button",null,f.ev[0][1]);b.type="button";b.addEventListener("click",function(){go(f,null)});sug.appendChild(b)});
+tk("Agent loaded: "+a.name);if(!silent&&innerWidth<900)document.getElementById("pg-chat").scrollIntoView({behavior:"smooth",block:"start"})}
+function go(f,custom){clear();var my=++run;busy=true;var a=A[cur];draw(f.nodes);var done=0,n=f.nodes.length;cnt.textContent="0 / "+n;tick.innerHTML="";
+var q=f.ev.slice();if(custom)q[0]=["u",custom];sug.classList.add("dim");
+function next(){if(my!==run)return;var e=q.shift();if(!e){busy=false;sug.classList.remove("dim");setStat("Done · "+n+" steps logged","ok");tk("Run complete","ok");return}
+if(e[0]==="u"){T(function(){bubble("u",e[1]);next()},log.lastChild&&log.lastChild.classList.contains("me")?200:700)}
+else if(e[0]==="a"){var ty;T(function(){ty=typing()},350);T(function(){ty&&ty.remove();bubble("a",e[1]);next()},1300)}
+else if(e[0]==="n"){T(function(){nd(e[1],"run");packet(e[1]);setStat("Working: "+f.nodes[e[1]][0],"run");tk(f.nodes[e[1]][0]+" · "+f.nodes[e[1]][1])},200);T(function(){nd(e[1],"ok");done++;cnt.textContent=done+" / "+n;next()},1050)}
+else if(e[0]==="p"){T(function(){nd(e[1],"wait");packet(e[1]);
+if(!ask.checked){nd(e[1],"ok");done++;cnt.textContent=done+" / "+n;tk("Auto-approved (approvals are off): "+f.nodes[e[1]][0],"wait");next();return}
+setStat("Waiting for your approval","wait");tk("Paused for approval: "+f.nodes[e[1]][0],"wait");
+var c=el("div","ap");c.innerHTML='<small>Needs your OK</small><span></span><div><button type="button" class="ok">Approve</button><button type="button" class="no">Decline</button></div>';c.querySelector("span").textContent=e[2];log.appendChild(c);scroll();
+c.querySelector(".ok").addEventListener("click",function(){if(c.dataset.d)return;c.dataset.d=1;c.classList.add("done");c.querySelector("div").innerHTML="<b>Approved by you</b>";nd(e[1],"ok");done++;cnt.textContent=done+" / "+n;tk("Approved by you","ok");next()});
+c.querySelector(".no").addEventListener("click",function(){if(c.dataset.d)return;c.dataset.d=1;c.classList.add("dec");c.querySelector("div").innerHTML="<b>Declined</b>";nd(e[1],"no");tk("Declined by you. Handed to a person.","no");var ty=typing();T(function(){ty.remove();bubble("a","Thanks for your patience. A member of the team will take it from here and get back to you shortly.");busy=false;sug.classList.remove("dim");setStat("Handed to a person","wait")},1200)})},300)}}
+next()}
+function free(t){var a=A[cur];for(var i=0;i<a.flows.length;i++)if(a.flows[i].kw.test(t))return go(a.flows[i],t);
+for(var k=0;k<A.length;k++){if(k===cur)continue;for(var j=0;j<A[k].flows.length;j++)if(A[k].flows[j].kw.test(t)){clear();run++;bubble("u",t);var ty=typing();(function(k){setTimeout(function(){ty.remove();var b=el("div","m bot");b.appendChild(document.createTextNode("That sounds like a job for the "+A[k].name.toLowerCase()+" agent. "));var s=el("button","sw","Switch to it →");s.type="button";s.addEventListener("click",function(){pick(k,true);var f=A[k].flows.filter(function(f){return f.kw.test(t)})[0];go(f,t)});b.appendChild(s);log.appendChild(b);scroll()},1000)})(k);return}}
+clear();run++;bubble("u",t);var ty2=typing();setTimeout(function(){ty2.remove();bubble("a","In a real setup I'd answer that from "+a.biz+"'s own information. In this demo I can only run the scenarios shown in the suggestions. Try one of them.")},1100)}
+form.addEventListener("submit",function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;inp.value="";free(v.slice(0,240))});
+$("#pg-reset").addEventListener("click",function(){pick(cur,true)});
+var h=(location.hash||"").slice(1),start=0;A.forEach(function(a,i){if(a.id===h)start=i});pick(start,true);
+})();
+</script>
+<script>(function(){var c=document.getElementById("net");if(!c||!c.getContext)return;var x=c.getContext("2d"),W,H,P=[],dpr=Math.min(2,window.devicePixelRatio||1);
+var labels=["CRM","Calendar","Gmail","Shopify","Slack","Sheets","SMS","WhatsApp","n8n","HubSpot","Docs","Stripe"];
+function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener("resize",size);
+for(var i=0;i<34;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,l:i<labels.length?labels[i]:null});
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,pulses=[];
+function f(){x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];if(!reduce){p.x+=p.vx;p.y+=p.vy}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+for(i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){var a=P[i],b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);if(d<170){x.strokeStyle="rgba(159,189,230,"+(.16*(1-d/170))+")";x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();if(!reduce&&Math.random()<.0009)pulses.push({a:a,b:b,t:0})}}
+for(i=pulses.length-1;i>=0;i--){var q=pulses[i];q.t+=.02;if(q.t>=1){pulses.splice(i,1);continue}var px=q.a.x+(q.b.x-q.a.x)*q.t,py=q.a.y+(q.b.y-q.a.y)*q.t;x.fillStyle="rgba(159,189,230,.9)";x.beginPath();x.arc(px,py,2.2,0,7);x.fill()}
+P.forEach(function(p){x.fillStyle=p.l?"rgba(159,189,230,.55)":"rgba(159,189,230,.3)";x.beginPath();x.arc(p.x,p.y,p.l?3:1.8,0,7);x.fill();if(p.l){x.fillStyle="rgba(201,198,192,.35)";x.font="600 11px Hanken Grotesk,system-ui";x.fillText(p.l,p.x+7,p.y+4)}});
+if(!reduce)requestAnimationFrame(f)}f()})();
+</script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-ev]");if(a&&window.gtag)gtag("event",a.getAttribute("data-ev"),{page:"ai_agent_demos"})});</script>
+</body>
+</html>
